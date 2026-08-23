@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Palette: warm rose clay ── */
+  --color-background: #fff8f8;
+  --color-surface: #fffefe;
+  --color-surface-alt: #f3eaeb;
+  --color-foreground: #1b0f10;
+  --color-fg: #1b0f10;
+  --color-fg-muted: #6e5f5f;
+  --color-muted: #f3eaeb;
+  --color-muted-foreground: #6e5f5f;
+  --color-border: #e5dbdc;
+  --color-border-strong: #2c191b;
+  --color-ring: #db8a96;
+
+  /* Accent — oklch(0.72 0.10 10) / hex #db8a96 */
+  --color-accent: oklch(0.72 0.10 10);
+  --color-accent-hover: oklch(0.65 0.10 10);
+  --color-accent-fg: #111111;
+  --color-accent-muted: #f3eaeb;
+  --color-on-accent: #111111;
+
+  /* Primary / secondary */
+  --color-primary: #2c191b;
+  --color-on-primary: #ffffff;
+  --color-secondary: #f3eaeb;
+  --color-on-secondary: #1b0f10;
+
+  /* Card */
+  --color-card: #fffefe;
+  --color-card-foreground: #1b0f10;
+
+  /* Destructive */
+  --color-destructive: #c9302d;
+  --color-on-destructive: #ffffff;
+
+  /* Danger shorthand (used in views) */
+  --color-danger: #c9302d;
+  --color-danger-fg: #ffffff;
+
+  /* Success */
+  --color-success: oklch(0.58 0.17 141);
+
+  /* ── Claymorphism radii: 20–28px ── */
+  --radius-none: 0;
+  --radius-sm: 0.5rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 1.75rem;
+
+  /* ── Type: Fredoka + Nunito Sans ── */
+  --font-display: "Fredoka", sans-serif;
+  --font-body: "Nunito Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ── Spacing ── */
+  --spacing-section: 4rem;
+  --spacing-gutter: 2rem;
+
+  /* ── Clay shadows ── */
+  --shadow-clay: inset -6px -6px 12px rgba(0, 0, 0, 0.08),
+                 inset 6px 6px 12px rgba(255, 255, 255, 0.85),
+                 8px 12px 24px rgba(219, 138, 150, 0.18);
+  --shadow-clay-sm: inset -3px -3px 6px rgba(0, 0, 0, 0.06),
+                    inset 3px 3px 6px rgba(255, 255, 255, 0.80),
+                    4px 6px 12px rgba(219, 138, 150, 0.14);
+}
+
+/* ── Clay card surface ── */
+@utility clay {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-clay);
+  border: 1px solid var(--color-border);
+}
+
+@utility clay-sm {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-clay-sm);
+  border: 1px solid var(--color-border);
+}
+
+/* ── Editorial rule line ── */
+@utility rule {
+  border: none;
+  border-top: 1px solid var(--color-border-strong);
+  width: 100%;
+  margin: var(--spacing-gutter) 0;
+}
+
+/* ── Squishy button press (plain CSS — @utility can't take pseudo-classes) ── */
+.btn-press {
+  transition: transform 0.25s cubic-bezier(.34, 1.56, .64, 1);
+}
+.btn-press:active {
+  transform: scale(.96);
+}
+
+/* ── Springy hover lift ── */
+.card-lift {
+  transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1),
+              box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-clay);
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .btn-press:active,
+  .card-lift:hover {
+    transform: none;
+  }
+}
