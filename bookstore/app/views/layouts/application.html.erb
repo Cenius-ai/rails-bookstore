@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Boundless — Independent Bookstore" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Boundless">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%# Fredoka (heading) + Nunito Sans (body) — committed design fonts %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-background text-fg font-body antialiased leading-relaxed">
+    <%# Header — clay navbar %>
+    <header class="bg-surface border-b border-border px-gutter py-6">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <%= link_to root_path, class: "font-display text-3xl font-bold tracking-tight text-fg no-underline hover:text-accent transition-colors" do %>
+          Boundless
+        <% end %>
+        <nav class="flex items-center gap-6 text-sm font-semibold uppercase tracking-widest">
+          <%= link_to "Books", books_path, class: "text-fg-muted hover:text-fg no-underline transition-colors" %>
+          <%= link_to cart_path, class: "relative text-fg-muted hover:text-fg no-underline transition-colors" do %>
+            Cart
+            <% count = cart_count rescue 0 %>
+            <% if count > 0 %>
+              <span class="absolute -top-2 -right-4 bg-accent text-on-accent text-xs w-5 h-5 flex items-center justify-center font-body font-bold rounded-full">
+                <%= count %>
+              </span>
+            <% end %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <%# Flash messages %>
+    <% if notice %>
+      <div class="max-w-7xl mx-auto px-gutter mt-4">
+        <div class="bg-accent-muted text-foreground px-6 py-3 text-sm border-l-4 border-accent rounded-md" role="alert">
+          <%= notice %>
+        </div>
+      </div>
+    <% end %>
+    <% if alert %>
+      <div class="max-w-7xl mx-auto px-gutter mt-4">
+        <div class="bg-red-50 text-foreground px-6 py-3 text-sm border-l-4 border-danger rounded-md" role="alert">
+          <%= alert %>
+        </div>
+      </div>
+    <% end %>
+
+    <main>
+      <%= yield %>
+    </main>
+
+    <%# Footer %>
+    <footer class="border-t border-border mt-section py-12 px-gutter">
+      <div class="max-w-7xl mx-auto text-center">
+        <p class="font-display text-2xl font-bold text-fg-muted">Boundless</p>
+        <p class="text-xs text-fg-muted mt-2 uppercase tracking-widest">Independent Bookstore &mdash; Est. 2025</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<% content_for :title, "Order Confirmed — Boundless" %>
+
+<section class="max-w-3xl mx-auto px-gutter py-section text-center">
+  <p class="text-xs uppercase tracking-widest text-fg-muted mb-4 font-semibold">Order #<%= @order.id %></p>
+  <h1 class="font-display text-6xl md:text-7xl font-bold leading-none text-fg mb-6">
+    Thank you
+  </h1>
+  <hr class="rule mx-auto!">
+
+  <p class="text-lg text-fg-muted leading-relaxed mb-12 max-w-md mx-auto">
+    Your order has been placed. We'll send a confirmation to
+    <span class="text-fg font-bold"><%= @order.email %></span>
+    and contact you shortly to arrange payment and shipping.
+  </p>
+
+  <%# Order details — clay card %>
+  <div class="clay p-8 text-left mb-12">
+    <h2 class="font-display text-2xl font-bold text-fg mb-6">Order Details</h2>
+    <hr class="rule my-4!">
+
+    <div class="space-y-4 mb-6">
+      <div class="text-sm">
+        <span class="text-fg-muted uppercase tracking-widest text-xs font-semibold">Customer</span>
+        <p class="text-fg font-bold"><%= @order.customer_name %></p>
+      </div>
+      <div class="text-sm">
+        <span class="text-fg-muted uppercase tracking-widest text-xs font-semibold">Shipping Address</span>
+        <p class="text-fg whitespace-pre-line"><%= @order.address %></p>
+      </div>
+      <div class="text-sm">
+        <span class="text-fg-muted uppercase tracking-widest text-xs font-semibold">Status</span>
+        <p class="text-fg font-bold capitalize"><%= @order.status %></p>
+      </div>
+    </div>
+
+    <hr class="rule my-4!">
+
+    <div class="space-y-3">
+      <% @order.order_items.each do |item| %>
+        <div class="flex justify-between text-sm">
+          <span class="text-fg-muted">
+            <%= item.book.title %> &times; <%= item.quantity %>
+          </span>
+          <span class="text-fg font-bold">
+            $<%= sprintf("%.2f", item.price * item.quantity) %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+
+    <hr class="rule my-4!">
+    <div class="flex justify-between text-lg font-bold text-fg">
+      <span>Total</span>
+      <span>$<%= sprintf("%.2f", @order.order_items.sum { |oi| oi.price * oi.quantity }) %></span>
+    </div>
+  </div>
+
+  <%= link_to "Continue Browsing", books_path,
+        class: "inline-block bg-primary text-on-primary px-10 py-4 text-sm uppercase tracking-widest font-bold
+                hover:bg-accent hover:text-on-accent transition-colors rounded-xl btn-press no-underline shadow-lg" %>
+</section>

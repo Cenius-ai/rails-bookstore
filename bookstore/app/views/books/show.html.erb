@@ -1,0 +1,47 @@
+<% content_for :title, "#{@book.title} — Boundless" %>
+
+<section class="max-w-7xl mx-auto px-gutter py-section">
+  <%= link_to books_path, class: "text-xs uppercase tracking-widest text-fg-muted hover:text-fg no-underline transition-colors inline-block mb-8 font-semibold" do %>
+    &larr; Back to Books
+  <% end %>
+
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-12">
+    <%# Cover — 2 cols, clay card %>
+    <div class="md:col-span-2">
+      <div class="aspect-[3/4] clay flex items-center justify-center">
+        <div class="text-center px-8">
+          <span class="font-display text-5xl md:text-6xl font-bold text-fg-muted leading-tight block">
+            <%= @book.title %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <%# Details — 3 cols %>
+    <div class="md:col-span-3 flex flex-col justify-center">
+      <p class="text-xs uppercase tracking-widest text-fg-muted mb-2 font-semibold">
+        <%= @book.authors.map(&:name).join(", ") %>
+      </p>
+      <h1 class="font-display text-5xl md:text-6xl font-bold leading-tight text-fg mb-6">
+        <%= @book.title %>
+      </h1>
+      <hr class="rule my-6!">
+
+      <p class="text-lg text-fg-muted leading-relaxed mb-8 max-w-prose">
+        <%= @book.description %>
+      </p>
+
+      <p class="font-display text-4xl font-bold text-fg mb-10">
+        $<%= sprintf("%.2f", @book.price) %>
+      </p>
+
+      <%= form_with url: cart_items_path, method: :post, class: "flex gap-4" do |f| %>
+        <%= f.hidden_field :book_id, value: @book.id %>
+        <%= f.submit "Add to Cart",
+              class: "cursor-pointer bg-primary text-on-primary px-10 py-4 text-sm uppercase tracking-widest font-bold
+                      hover:bg-accent hover:text-on-accent transition-colors rounded-xl btn-press
+                      border-2 border-primary hover:border-accent shadow-lg" %>
+      <% end %>
+    </div>
+  </div>
+</section>
