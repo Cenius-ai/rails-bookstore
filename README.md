@@ -25,7 +25,7 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ## Architecture
 
-Folder layout: `bookstore/`. Built in Ruby on Rails (1,737 files).
+Folder layout: `bookstore/`. Built in Ruby on Rails (1,724 files).
 
 ## Features
 
